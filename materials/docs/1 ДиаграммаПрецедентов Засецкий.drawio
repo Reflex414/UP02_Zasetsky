@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-06T12:00:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="UseCaseDiagram" name="Диаграмма прецедентов">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="sys_bound" value="ИС ООО «СтройМатериалы»" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#FAFAFA;strokeColor=#B8860B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="210" y="25" width="740" height="610" as="geometry"/></mxCell>
+        <mxCell id="actor_guest" value="Гость" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#222;" vertex="1" parent="1"><mxGeometry x="60" y="95" width="36" height="72" as="geometry"/></mxCell>
+        <mxCell id="actor_client" value="Авторизированный&amp;#xa;клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#222;" vertex="1" parent="1"><mxGeometry x="60" y="260" width="36" height="72" as="geometry"/></mxCell>
+        <mxCell id="actor_manager" value="Менеджер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#222;" vertex="1" parent="1"><mxGeometry x="60" y="445" width="36" height="72" as="geometry"/></mxCell>
+        <mxCell id="actor_admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#222;" vertex="1" parent="1"><mxGeometry x="1040" y="320" width="36" height="72" as="geometry"/></mxCell>
+        <mxCell id="uc_view_products" value="Просмотр списка товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="310" y="88" width="220" height="54" as="geometry"/></mxCell>
+        <mxCell id="uc_search" value="Поиск товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="657" y="47" width="195" height="42" as="geometry"/></mxCell>
+        <mxCell id="uc_sort" value="Сортировка товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="657" y="103" width="195" height="42" as="geometry"/></mxCell>
+        <mxCell id="uc_filter" value="Фильтрация (по производителю)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="645" y="160" width="220" height="44" as="geometry"/></mxCell>
+        <mxCell id="uc_login" value="Авторизация в системе" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="292" y="201" width="195" height="48" as="geometry"/></mxCell>
+        <mxCell id="uc_view_fio" value="Отображение ФИО" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="552" y="223" width="195" height="44" as="geometry"/></mxCell>
+        <mxCell id="uc_logout" value="Выход на экран входа" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="292" y="282" width="195" height="46" as="geometry"/></mxCell>
+        <mxCell id="uc_img" value="Загрузка / замена фото (300×200)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="375" y="361" width="220" height="48" as="geometry"/></mxCell>
+        <mxCell id="uc_add_prod" value="Добавление товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="660" y="309" width="200" height="46" as="geometry"/></mxCell>
+        <mxCell id="uc_edit_prod" value="Редактирование товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="657" y="377" width="205" height="46" as="geometry"/></mxCell>
+        <mxCell id="uc_del_prod" value="Удаление товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="662" y="449" width="195" height="46" as="geometry"/></mxCell>
+        <mxCell id="uc_view_orders" value="Просмотр списка заказов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="287" y="451" width="205" height="48" as="geometry"/></mxCell>
+        <mxCell id="uc_manage_orders" value="Добавление, редактирование&amp;#xa;и удаление заказа" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8860B;strokeWidth=1.5;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="647" y="532" width="225" height="52" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_guest" target="uc_view_products"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_client" target="uc_login"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_client" target="uc_view_products"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_client" target="uc_logout"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_manager" target="uc_view_orders"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a6" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_admin" target="uc_add_prod"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a7" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_admin" target="uc_edit_prod"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a8" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_admin" target="uc_del_prod"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a9" style="endArrow=none;html=1;strokeColor=#333;strokeWidth=1.3;" edge="1" parent="1" source="actor_admin" target="uc_manage_orders"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g1" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#111;strokeWidth=1.5;" edge="1" parent="1" source="actor_manager" target="actor_client"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g2" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#111;strokeWidth=1.5;" edge="1" parent="1" source="actor_admin" target="actor_manager"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#1565C0;fontSize=10;" edge="1" parent="1" source="uc_login" target="uc_view_fio"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#1565C0;fontSize=10;" edge="1" parent="1" source="uc_add_prod" target="uc_img"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#1565C0;fontSize=10;" edge="1" parent="1" source="uc_edit_prod" target="uc_img"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#2E7D32;fontSize=10;" edge="1" parent="1" source="uc_search" target="uc_view_products"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#2E7D32;fontSize=10;" edge="1" parent="1" source="uc_sort" target="uc_view_products"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#2E7D32;fontSize=10;" edge="1" parent="1" source="uc_filter" target="uc_view_products"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

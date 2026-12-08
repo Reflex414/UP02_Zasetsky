@@ -1,0 +1,721 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>StroyMaterials</name>
+    </assembly>
+    <members>
+        <member name="T:StroyMaterials.App">
+            <summary>
+            Главный класс приложения ООО «СтройМатериалы».
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.App.OnStartup(System.Windows.StartupEventArgs)">
+            <summary>
+            Инициализирует систему отладочного логирования и перехват необработанных исключений при запуске приложения.
+            </summary>
+            <param name="e">Аргументы запуска приложения.</param>
+        </member>
+        <member name="M:StroyMaterials.App.OnExit(System.Windows.ExitEventArgs)">
+            <summary>
+            Освобождает ресурсы отладочного прослушивателя при завершении работы приложения.
+            </summary>
+            <param name="e">Аргументы завершения приложения.</param>
+        </member>
+        <member name="M:StroyMaterials.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Models.LookupItem">
+            <summary>
+            Универсальный элемент справочника (идентификатор и отображаемое название).
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.LookupItem.Id">
+            <summary>
+            Первичный ключ записи справочника.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.LookupItem.Name">
+            <summary>
+            Наименование или текстовое представление элемента справочника.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Models.LookupItem.ToString">
+            <summary>
+            Возвращает строковое представление элемента справочника.
+            </summary>
+            <returns>Наименование элемента.</returns>
+        </member>
+        <member name="T:StroyMaterials.Models.OrderItemEntry">
+            <summary>
+            Позиция товара внутри заказа (связь между заказом и товаром в третьей нормальной форме).
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderItemEntry.ProductId">
+            <summary>
+            Идентификатор товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderItemEntry.Article">
+            <summary>
+            Артикул товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderItemEntry.ProductName">
+            <summary>
+            Наименование товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderItemEntry.Quantity">
+            <summary>
+            Количество единиц товара в заказе.
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Models.OrderRecord">
+            <summary>
+            Представляет заказ и его состав для отображения и редактирования.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.Id">
+            <summary>
+            Номер (идентификатор) заказа в базе данных.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.OrderDate">
+            <summary>
+            Дата оформления заказа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.DeliveryDate">
+            <summary>
+            Планируемая или фактическая дата доставки заказа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.PickupPointId">
+            <summary>
+            Идентификатор пункта выдачи.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.PickupPointAddress">
+            <summary>
+            Текстовый адрес пункта выдачи.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.ClientId">
+            <summary>
+            Идентификатор клиента или null, если клиент не указан.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.ClientFullName">
+            <summary>
+            ФИО клиента.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.PickupCode">
+            <summary>
+            Код для получения заказа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.StatusId">
+            <summary>
+            Идентификатор статуса заказа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.StatusName">
+            <summary>
+            Наименование статуса заказа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.Items">
+            <summary>
+            Список позиций товаров, входящих в заказ.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.OrderArticleText">
+            <summary>
+            Строка артикулов заказа в формате «Артикул, Количество, ...» для отображения согласно макету.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.FormattedOrderDate">
+            <summary>
+            Дата заказа в отформатированном виде дд.ММ.гггг.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.OrderRecord.FormattedDeliveryDate">
+            <summary>
+            Дата доставки в отформатированном виде дд.ММ.гггг.
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Models.ProductItem">
+            <summary>
+            Представляет товар каталога и его вычисляемые параметры отображения в списке.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Id">
+            <summary>
+            Идентификатор товара в базе данных.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Article">
+            <summary>
+            Уникальный артикул товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Name">
+            <summary>
+            Наименование товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.UnitId">
+            <summary>
+            Идентификатор единицы измерения.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.UnitName">
+            <summary>
+            Наименование единицы измерения.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Price">
+            <summary>
+            Базовая цена товара без учета скидки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.SupplierId">
+            <summary>
+            Идентификатор поставщика.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.SupplierName">
+            <summary>
+            Наименование поставщика.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.ManufacturerId">
+            <summary>
+            Идентификатор производителя.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.ManufacturerName">
+            <summary>
+            Наименование производителя.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.CategoryId">
+            <summary>
+            Идентификатор категории товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.CategoryName">
+            <summary>
+            Наименование категории товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Discount">
+            <summary>
+            Действующая скидка в процентах.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.StockQuantity">
+            <summary>
+            Количество единиц товара на складе.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.Description">
+            <summary>
+            Подробное описание товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.ImagePath">
+            <summary>
+            Относительный путь к изображению товара или null при использовании заглушки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.HeaderText">
+            <summary>
+            Заголовок карточки в формате «Категория товара | Наименование товара».
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.HasDiscount">
+            <summary>
+            Признак наличия активной скидки (сниженной цены).
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.FinalPrice">
+            <summary>
+            Итоговая цена товара с учетом действующей скидки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.FormattedPrice">
+            <summary>
+            Отформатированная базовая цена товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.FormattedFinalPrice">
+            <summary>
+            Отформатированная итоговая цена товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.FormattedDiscount">
+            <summary>
+            Отформатированное значение действующей скидки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.DiscountedPriceVisibility">
+            <summary>
+            Видимость блока с перечеркнутой и итоговой ценой при наличии скидки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.RegularPriceVisibility">
+            <summary>
+            Видимость обычной цены при отсутствии скидки.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.RowBackgroundBrush">
+            <summary>
+            Цвет фона карточки товара: голубой при отсутствии на складе и #F4A460 при скидке свыше 12%.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.RowForegroundBrush">
+            <summary>
+            Цвет основного текста карточки товара.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.ProductItem.ProductImage">
+            <summary>
+            Загруженное изображение товара или картинка-заглушка picture.png.
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Models.UserSession">
+            <summary>
+            Представляет текущую сессию пользователя или гостя в системе.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.UserId">
+            <summary>
+            Идентификатор пользователя в базе данных (0 для гостя).
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.FullName">
+            <summary>
+            Полное имя (ФИО) пользователя для отображения в интерфейсе.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.Login">
+            <summary>
+            Логин учетной записи пользователя.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.RoleName">
+            <summary>
+            Наименование роли пользователя в системе.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.IsGuest">
+            <summary>
+            Признак гостевого входа.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.IsAdmin">
+            <summary>
+            Признак роли администратора с полным доступом к управлению товарами и заказами.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.IsManager">
+            <summary>
+            Признак роли менеджера.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Models.UserSession.CanFilterSearchSortAndViewOrders">
+            <summary>
+            Определяет доступ к панели поиска, сортировки, фильтрации и просмотру заказов.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Models.UserSession.CreateGuest">
+            <summary>
+            Создает гостевую сессию пользователя.
+            </summary>
+            <returns>Экземпляр гостевой сессии.</returns>
+        </member>
+        <member name="T:StroyMaterials.Services.DatabaseContext">
+            <summary>
+            Предоставляет подключения к базе данных Microsoft SQL Server на основе конфигурации приложения.
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Services.DatabaseContext.ConnectionString">
+            <summary>
+            Возвращает строку подключения DefaultConnection из App.config или резервную строку подключения.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.DatabaseContext.OpenConnection">
+            <summary>
+            Создает и открывает новое подключение SqlConnection.
+            </summary>
+            <returns>Открытое подключение к SQL Server.</returns>
+        </member>
+        <member name="T:StroyMaterials.Services.DiagnosticsLogger">
+            <summary>
+            Сервис отладки и трассировки работы приложения на базе стандартных классов Debug, Trace и Stopwatch.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.Initialize">
+            <summary>
+            Инициализирует файловый прослушиватель трассировки в папке logs рядом с приложением.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.LogInformation(System.String)">
+            <summary>
+            Записывает информационное сообщение в каналы Debug и Trace.
+            </summary>
+            <param name="message">Текст сообщения.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.LogWarning(System.String)">
+            <summary>
+            Записывает предупреждение в каналы Debug и Trace.
+            </summary>
+            <param name="message">Текст предупреждения.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.LogError(System.String,System.Exception)">
+            <summary>
+            Записывает сообщение об ошибке и подробности исключения в каналы Debug и Trace.
+            </summary>
+            <param name="message">Описание контекста ошибки.</param>
+            <param name="exception">Необязательный объект исключения.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.StartOperationTimer">
+            <summary>
+            Запускает секундомер для измерения времени выполнения операции.
+            </summary>
+            <returns>Запущенный экземпляр Stopwatch.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.StopOperationTimer(System.String,System.Diagnostics.Stopwatch)">
+            <summary>
+            Завершает измерение времени операции и фиксирует длительность в отладочном журнале.
+            </summary>
+            <param name="operationName">Наименование операции.</param>
+            <param name="stopwatch">Экземпляр Stopwatch.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.DiagnosticsLogger.Shutdown">
+            <summary>
+            Сбрасывает буферы и освобождает файловый прослушиватель трассировки.
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Services.ImageStorageService">
+            <summary>
+            Управляет загрузкой, масштабированием до 300x200 пикселей, сохранением и удалением изображений товаров.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.ImageStorageService.GetResourceFilePath(System.String)">
+            <summary>
+            Возвращает абсолютный путь к ресурсному файлу в каталоге images приложения.
+            </summary>
+            <param name="fileName">Имя файла внутри каталога images.</param>
+            <returns>Полный путь к файлу.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ImageStorageService.LoadProductBitmap(System.String)">
+            <summary>
+            Загружает изображение в память без блокировки файла на диске.
+            </summary>
+            <param name="relativeOrFullPath">Относительный или полный путь к изображению.</param>
+            <returns>Замороженный объект BitmapImage либо заглушка picture.png.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ImageStorageService.LoadAppImage(System.String)">
+            <summary>
+            Загружает изображение логотипа или ресурса по имени файла в папке images.
+            </summary>
+            <param name="fileName">Имя файла в папке images.</param>
+            <returns>Загруженное изображение BitmapImage.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ImageStorageService.SaveResizedProductImage(System.String)">
+            <summary>
+            Загружает выбранный файл, ограничивает его размер рамками 300x200 пикселей и сохраняет в папку приложения.
+            </summary>
+            <param name="sourceFilePath">Путь к исходному изображению, выбранному администратором.</param>
+            <returns>Относительный путь для сохранения в базе данных.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ImageStorageService.DeleteOldImageIfUnused(System.String,System.Boolean)">
+            <summary>
+            Удаляет старое изображение товара с диска, если оно не является системным ресурсом и не используется другими товарами.
+            </summary>
+            <param name="relativePath">Относительный путь к удаляемому изображению.</param>
+            <param name="isStillReferencedElsewhere">Признак того, что путь используется другим товаром в БД.</param>
+        </member>
+        <member name="T:StroyMaterials.Services.OrderRepository">
+            <summary>
+            Предоставляет методы чтения, добавления, редактирования и удаления заказов и их позиций.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.GetAllOrders">
+            <summary>
+            Загружает все заказы вместе с их составом из таблицы OrderItems.
+            </summary>
+            <returns>Список заказов.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.GetOrderById(System.Int32)">
+            <summary>
+            Загружает актуальные сведения о заказе по его идентификатору.
+            </summary>
+            <param name="orderId">Идентификатор заказа.</param>
+            <returns>Запись заказа или null, если заказ не найден.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.GetOrderStatuses">
+            <summary>
+            Загружает список возможных статусов заказа.
+            </summary>
+            <returns>Список статусов заказа.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.GetPickupPoints">
+            <summary>
+            Загружает список пунктов выдачи заказов.
+            </summary>
+            <returns>Список адресов пунктов выдачи.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.GetNextPickupCode">
+            <summary>
+            Вычисляет следующий свободный код получения заказа.
+            </summary>
+            <returns>Целочисленный код для получения.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.ParseAndValidateOrderArticles(System.String)">
+            <summary>
+            Разбирает строку состава заказа вида «Артикул, Количество, ...» и проверяет наличие товаров в БД.
+            </summary>
+            <param name="orderArticleText">Строка артикулов заказа.</param>
+            <returns>Список позиций заказа с привязкой к идентификаторам товаров.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.InsertOrder(StroyMaterials.Models.OrderRecord)">
+            <summary>
+            Сохраняет новый заказ и его позиции в базе данных в рамках единой транзакции.
+            </summary>
+            <param name="order">Заполненная модель заказа.</param>
+            <returns>Идентификатор созданного заказа.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.UpdateOrder(StroyMaterials.Models.OrderRecord)">
+            <summary>
+            Обновляет заказ и заменяет его состав в базе данных в рамках транзакции.
+            </summary>
+            <param name="order">Обновленная модель заказа.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.OrderRepository.DeleteOrder(System.Int32)">
+            <summary>
+            Удаляет заказ и связанные с ним позиции из базы данных.
+            </summary>
+            <param name="orderId">Идентификатор удаляемого заказа.</param>
+        </member>
+        <member name="T:StroyMaterials.Services.ProductRepository">
+            <summary>
+            Предоставляет методы чтения, добавления, изменения и удаления товаров и связанных справочников.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.GetAllProducts">
+            <summary>
+            Загружает полный перечень товаров с объединением связанных справочных таблиц.
+            </summary>
+            <returns>Список товаров каталога.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.GetProductById(System.Int32)">
+            <summary>
+            Загружает актуальные данные конкретного товара по его идентификатору.
+            </summary>
+            <param name="productId">Идентификатор товара.</param>
+            <returns>Актуальный объект товара или null, если товар не найден.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.GetCategories">
+            <summary>
+            Загружает список категорий товаров для выпадающего списка.
+            </summary>
+            <returns>Список категорий.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.GetManufacturers">
+            <summary>
+            Загружает список производителей для выпадающего списка и фильтрации.
+            </summary>
+            <returns>Список производителей.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.GenerateNextArticle">
+            <summary>
+            Генерирует следующий свободный уникальный артикул для нового товара.
+            </summary>
+            <returns>Уникальный артикул товара.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.InsertProduct(StroyMaterials.Models.ProductItem)">
+            <summary>
+            Добавляет новый товар в базу данных, предварительно разрешая справочные значения в 3НФ.
+            </summary>
+            <param name="product">Заполненная модель товара.</param>
+            <returns>Присвоенный базой данных идентификатор товара.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.UpdateProduct(StroyMaterials.Models.ProductItem)">
+            <summary>
+            Обновляет существующий товар в базе данных.
+            </summary>
+            <param name="product">Обновленная модель товара.</param>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.IsProductInAnyOrder(System.Int32)">
+            <summary>
+            Проверяет, включен ли товар в какой-либо оформленный заказ.
+            </summary>
+            <param name="productId">Идентификатор товара.</param>
+            <returns>True, если товар присутствует хотя бы в одном заказе.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.IsImageReferencedByOtherProduct(System.String,System.Int32)">
+            <summary>
+            Проверяет, используется ли указанный путь к изображению другим товаром в базе данных.
+            </summary>
+            <param name="imagePath">Относительный путь к изображению.</param>
+            <param name="excludingProductId">Идентификатор исключаемого товара.</param>
+            <returns>True, если путь используется другим товаром.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.ProductRepository.DeleteProduct(System.Int32)">
+            <summary>
+            Удаляет товар из базы данных при условии отсутствия его в заказах.
+            </summary>
+            <param name="productId">Идентификатор удаляемого товара.</param>
+        </member>
+        <member name="T:StroyMaterials.Services.UserRepository">
+            <summary>
+            Выполняет операции аутентификации и выборки пользователей из базы данных.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Services.UserRepository.Authenticate(System.String,System.String)">
+            <summary>
+            Проверяет логин и пароль пользователя в базе данных.
+            </summary>
+            <param name="login">Логин пользователя.</param>
+            <param name="password">Пароль пользователя.</param>
+            <returns>Объект сессии при успешной проверке или null при неверных данных.</returns>
+        </member>
+        <member name="M:StroyMaterials.Services.UserRepository.GetAllUsersForLookup">
+            <summary>
+            Загружает список пользователей для выбора клиента при оформлении заказа.
+            </summary>
+            <returns>Список элементов справочника пользователей.</returns>
+        </member>
+        <member name="T:StroyMaterials.Views.CatalogWindow">
+            <summary>
+            Главное рабочее окно отображения каталога строительных материалов, поиска, фильтрации по производителю, сортировки и переходов к управлению.
+            </summary>
+            <summary>
+            CatalogWindow
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Views.CatalogWindow.AdminActionsVisibility">
+            <summary>
+            Определяет видимость элементов управления, доступных только администратору.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.CatalogWindow.#ctor(StroyMaterials.Models.UserSession)">
+            <summary>
+            Инициализирует окно каталога товаров для текущей пользовательской сессии.
+            </summary>
+            <param name="session">Данные авторизованного пользователя или гостя.</param>
+        </member>
+        <member name="M:StroyMaterials.Views.CatalogWindow.ReloadProducts">
+            <summary>
+            Повторно загружает список товаров, справочник производителей и применяет текущие параметры отбора.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.CatalogWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Views.LoginWindow">
+            <summary>
+            Стартовое окно авторизации пользователей и входа в гостевом режиме.
+            </summary>
+            <summary>
+            LoginWindow
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.LoginWindow.#ctor">
+            <summary>
+            Инициализирует окно входа, устанавливает иконку приложения и логотип компании.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.LoginWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Views.OrderEditWindow">
+            <summary>
+            Окно добавления нового или редактирования существующего заказа.
+            </summary>
+            <summary>
+            OrderEditWindow
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.OrderEditWindow.#ctor(System.Nullable{System.Int32},System.Action)">
+            <summary>
+            Инициализирует окно в режиме добавления (orderId == null) или редактирования заказа.
+            </summary>
+            <param name="orderId">Идентификатор заказа или null для создания нового заказа.</param>
+            <param name="onSavedOrDeleted">Обратный вызов для обновления списка заказов.</param>
+        </member>
+        <member name="M:StroyMaterials.Views.OrderEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Views.OrdersWindow">
+            <summary>
+            Окно просмотра списка заказов (для менеджера и администратора) и управления заказами (для администратора).
+            </summary>
+            <summary>
+            OrdersWindow
+            </summary>
+        </member>
+        <member name="P:StroyMaterials.Views.OrdersWindow.AdminActionsVisibility">
+            <summary>
+            Определяет видимость операций добавления, редактирования и удаления заказов.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.OrdersWindow.#ctor(StroyMaterials.Models.UserSession,StroyMaterials.Views.CatalogWindow)">
+            <summary>
+            Инициализирует окно списка заказов и загружает данные из БД.
+            </summary>
+            <param name="session">Текущая сессия пользователя.</param>
+            <param name="catalogWindow">Родительское окно каталога товаров для обратного перехода.</param>
+        </member>
+        <member name="M:StroyMaterials.Views.OrdersWindow.ReloadOrders">
+            <summary>
+            Повторно загружает список заказов из базы данных.
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.OrdersWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:StroyMaterials.Views.ProductEditWindow">
+            <summary>
+            Окно добавления нового или редактирования существующего строительного материала.
+            </summary>
+            <summary>
+            ProductEditWindow
+            </summary>
+        </member>
+        <member name="M:StroyMaterials.Views.ProductEditWindow.#ctor(System.Nullable{System.Int32},System.Action)">
+            <summary>
+            Инициализирует окно в режиме добавления (productId == null) или редактирования товара.
+            </summary>
+            <param name="productId">Идентификатор редактируемого товара или null для создания нового.</param>
+            <param name="onSavedOrDeleted">Обратный вызов для обновления списка товаров после сохранения или удаления.</param>
+        </member>
+        <member name="M:StroyMaterials.Views.ProductEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>
