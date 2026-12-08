@@ -1,0 +1,80 @@
+<Window x:Class="VelosipedDrive.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ООО «ВелосипедДрайв» — Вход в систему"
+        Width="480"
+        Height="520"
+        MinWidth="440"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Style="{StaticResource BaseWindowStyle}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                Padding="24,18">
+            <StackPanel HorizontalAlignment="Center">
+                <Border Background="#FFFFFF"
+                        CornerRadius="8"
+                        Padding="10"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,10">
+                    <Image x:Name="LogoImage"
+                           Height="88"
+                           Stretch="Uniform" />
+                </Border>
+                <TextBlock Text="ООО «ВелосипедДрайв»"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#FFFFFF"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Авторизация в информационной системе"
+                           FontSize="13"
+                           Foreground="#EDEAF9"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1"
+                Padding="36,24"
+                Background="{StaticResource PrimaryBackgroundBrush}">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Логин"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+                <TextBox x:Name="LoginTextBox"
+                         Style="{StaticResource InputTextBoxStyle}"
+                         ToolTip="Введите ваш электронный адрес (логин) из базы данных"
+                         Margin="0,0,0,14" />
+
+                <TextBlock Text="Пароль"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource InputPasswordBoxStyle}"
+                             ToolTip="Введите пароль учетной записи с учетом регистра"
+                             Margin="0,0,0,22" />
+
+                <Button x:Name="LoginButton"
+                        Content="Войти"
+                        Style="{StaticResource AccentButtonStyle}"
+                        IsDefault="True"
+                        Height="38"
+                        Margin="0,0,0,10"
+                        Click="OnLoginButtonClick" />
+
+                <Button x:Name="GuestButton"
+                        Content="Войти как гость"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Height="38"
+                        Click="OnGuestButtonClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
